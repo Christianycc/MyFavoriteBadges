@@ -1,0 +1,4 @@
+# Declare files that will always have LF line endings on checkout.
+* text=auto
+*.csv text working-tree-encoding=UTF-8 eol=lf
+*.json text working-tree-encoding=UTF-8 eol=lf

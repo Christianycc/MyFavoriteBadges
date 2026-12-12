@@ -1,0 +1,178 @@
+@startuml
+
+title __Design de l'Abstraction du Media de sérialisation__\n
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.ImageByteArrayFrame {
+            + ImageByteArrayFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+        }
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.ImageFileFrame {
+            + ImageFileFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+        }
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.ResumableImageFileFrame {
+            - reader : BufferedReader
+            + ResumableImageFileFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+            + getEncodedImageReader()
+        }
+      }
+    }
+  }
+
+
+  fr.cnam.foad.nfa035.badges.wallet.ImageByteArrayFrame -up-|> fr.cnam.foad.nfa035.badges.wallet.AbstractImageFrameMedia
+  fr.cnam.foad.nfa035.badges.wallet.ImageFileFrame -up-|> fr.cnam.foad.nfa035.badges.wallet.AbstractImageFrameMedia
+  fr.cnam.foad.nfa035.badges.wallet.ResumableImageFrameMedia -up-|> fr.cnam.foad.nfa035.badges.wallet.ImageFrameMedia
+  fr.cnam.foad.nfa035.badges.wallet.ResumableImageFileFrame .up.|> fr.cnam.foad.nfa035.badges.wallet.ResumableImageFrameMedia
+  fr.cnam.foad.nfa035.badges.wallet.ResumableImageFileFrame -up-|> fr.cnam.foad.nfa035.badges.wallet.AbstractImageFrameMedia
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      abstract class fr.cnam.foad.nfa035.badges.wallet.AbstractImageFrameMedia {
+          + AbstractImageFrameMedia()
+          + getChannel()
+          {abstract} + getEncodedImageInput()
+          {abstract} + getEncodedImageOutput()
+          + setChannel()
+          # AbstractImageFrameMedia()
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      interface fr.cnam.foad.nfa035.badges.wallet.ImageFrameMedia {
+          {abstract} + getChannel()
+          {abstract} + getEncodedImageOutput()
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      interface fr.cnam.foad.nfa035.badges.wallet.ResumableImageFrameMedia {
+          {abstract} + getEncodedImageReader()
+      }
+    }
+  }
+
+
+  fr.cnam.foad.nfa035.badges.wallet.AbstractImageFrameMedia .up.|> fr.cnam.foad.nfa035.badges.wallet.ImageFrameMedia
+  fr.cnam.foad.nfa035.badges.wallet.AbstractImageFrameMedia o-- T : channel
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.ImageByteArrayFrame {
+            + ImageByteArrayFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+        }
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.ImageFileFrame {
+            + ImageFileFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+        }
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.ResumableImageFileFrame {
+            - fileOutputStream : FileOutputStream
+            - reader : BufferedReader
+            + ResumableImageFileFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+            + getEncodedImageReader()
+        }
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      namespace impl {
+        class fr.cnam.foad.nfa035.badges.wallet.WalletFrame {
+            ~ numberOfLines : long
+            {static} - LOG : Logger
+            - fileOutputStream : FileOutputStream
+            - reader : BufferedReader
+            + WalletFrame()
+            + getEncodedImageInput()
+            + getEncodedImageOutput()
+            + getEncodedImageReader()
+            + getNumberOfLines()
+            + incrementLines()
+        }
+      }
+    }
+  }
+
+  fr.cnam.foad.nfa035.badges.wallet.WalletFrame .up.|> fr.cnam.foad.nfa035.badges.wallet.WalletFrameMedia
+  fr.cnam.foad.nfa035.badges.wallet.WalletFrame .up.|> java.lang.AutoCloseable
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.fileutils.streaming {
+    namespace media {
+      interface fr.cnam.foad.nfa035.badges.wallet.WalletFrameMedia {
+          {abstract} + getNumberOfLines()
+          {abstract} + incrementLines()
+      }
+    }
+  }
+
+right footer
+
+
+PlantUML diagram generated by SketchIt! (https://bitbucket.org/pmesmeur/sketch.it)
+For more information about this tool, please contact philippe.mesmeur@gmail.com
+endfooter
+
+@enduml
+
+
+right footer
+
+
+PlantUML diagram generated by SketchIt! (https://bitbucket.org/pmesmeur/sketch.it)
+For more information about this tool, please contact philippe.mesmeur@gmail.com
+endfooter
+
+@enduml

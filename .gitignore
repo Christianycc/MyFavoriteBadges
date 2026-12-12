@@ -1,0 +1,12 @@
+**/petite_image_extraite.png
+**/target
+**/out
+**/.idea
+**/wallet.csv
+**/wallet.json
+**/*_ext.*
+**/.classpath
+**/.factorypath
+**/.project
+**/.settings/
+

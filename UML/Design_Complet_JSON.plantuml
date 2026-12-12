@@ -1,0 +1,199 @@
+@startuml
+
+title __JSON Serialization's Class Diagram__\n
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.dao {
+    namespace impl {
+      namespace json {
+        class fr.cnam.foad.nfa035.badges.wallet.dao.impl.json.JSONBadgeWalletDAOImpl {
+            {static} - LOG : Logger
+            - walletDatabase : File
+            + JSONBadgeWalletDAOImpl()
+            + addBadge()
+            + addBadge()
+            + getBadge()
+            + getBadgeFromMetadata()
+            + getWalletMetadata()
+            - getWalletMetadata()
+        }
+      }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.wallet.dao {
+    interface fr.cnam.foad.nfa035.badges.wallet.dao.DirectAccessBadgeWalletDAO {
+        {abstract} + addBadge()
+        {abstract} + getBadgeFromMetadata()
+        {abstract} + getWalletMetadata()
+    }
+  }
+
+  fr.cnam.foad.nfa035.badges.wallet.dao.impl.json.JSONBadgeWalletDAOImpl .up.|> fr.cnam.foad.nfa035.badges.wallet.dao.DirectAccessBadgeWalletDAO
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.serializer{
+      namespace impl.db {
+            namespace json {
+              class fr.cnam.foad.nfa035.badges.core.JSONWalletDeserializerDAImpl {
+                  ~ metas : Set<DigitalBadge>
+                  {static} - LOG : Logger
+                  - sourceOutputStream : OutputStream
+                  + JSONWalletDeserializerDAImpl()
+                  + deserialize()
+                  + deserialize()
+                  + getDeserializingStream()
+                  + getSourceOutputStream()
+                  + setSourceOutputStream()
+              }
+            }
+      }
+    }
+  }
+  
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.serializer {
+      namespace impl.db {
+        namespace json {
+          class fr.cnam.foad.nfa035.badges.core.JSONWalletSerializerDAImpl {
+              ~ metas : Set<DigitalBadge>
+              + JSONWalletSerializerDAImpl()
+              + getSerializingStream()
+              + getSourceInputStream()
+              + serialize()
+          }
+        }
+      }
+    }
+  }
+  
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.serializer {
+      namespace impl.db {
+          namespace json {
+              class fr.cnam.foad.nfa035.badges.core.MetadataDeserializerJSONImpl {
+                  {static} - LOG : Logger
+                  + deserialize()
+              }
+          }
+      }
+    }
+  }
+  
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+      namespace streaming.serializer {
+        abstract class fr.cnam.foad.nfa035.badges.core.AbstractStreamingImageSerializer {
+            + serialize()
+        }
+    }
+  }
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+      namespace streaming.serializer {
+          interface fr.cnam.foad.nfa035.badges.core.DirectAccessDatabaseDeserializer {
+            {abstract} + deserialize()
+            {abstract} + getSourceOutputStream()
+            {abstract} + setSourceOutputStream()
+          }
+      }
+  }
+
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+      namespace streaming.serializer {
+          interface fr.cnam.foad.nfa035.badges.core.ImageStreamingSerializer {
+            {abstract} + getSerializingStream()
+            {abstract} + getSourceInputStream()
+            {abstract} + serialize()
+          }
+      }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+      namespace streaming.serializer {
+        interface fr.cnam.foad.nfa035.badges.core.MetadataDeserializer {
+            {abstract} + deserialize()
+        }
+      }
+  }
+
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.serializer.impl.db {
+        class fr.cnam.foad.nfa035.badges.core.MetadataDeserializerDatabaseImpl {
+            {static} - LOG : Logger
+            + deserialize()
+            {static} + readLastLine()
+        }
+      }
+  }
+
+  fr.cnam.foad.nfa035.badges.core.AbstractStreamingImageSerializer .up.|> fr.cnam.foad.nfa035.badges.core.ImageStreamingSerializer
+  fr.cnam.foad.nfa035.badges.core.JSONWalletDeserializerDAImpl .up.|> fr.cnam.foad.nfa035.badges.core.DirectAccessDatabaseDeserializer
+  fr.cnam.foad.nfa035.badges.core.JSONWalletSerializerDAImpl -up-|> fr.cnam.foad.nfa035.badges.core.AbstractStreamingImageSerializer
+  fr.cnam.foad.nfa035.badges.core.MetadataDeserializerJSONImpl .up.|> fr.cnam.foad.nfa035.badges.core.MetadataDeserializer
+  fr.cnam.foad.nfa035.badges.core.MetadataDeserializerJSONImpl --|> fr.cnam.foad.nfa035.badges.core.MetadataDeserializerDatabaseImpl
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.media {
+        namespace impl {
+          namespace json {
+            class fr.cnam.foad.nfa035.badges.core.JSONWalletFrame {
+                {static} - LOG : Logger
+                - encodedImageOutput : FileOutputStream
+                + JSONWalletFrame()
+                + getEncodedImageOutput()
+            }
+          }
+        }
+    }
+  }
+
+
+  fr.cnam.foad.nfa035.badges.core.JSONWalletFrame -up-|> fr.cnam.foad.nfa035.badges.core.WalletFrame
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.media {
+        interface fr.cnam.foad.nfa035.badges.core.WalletFrameMedia {
+            {abstract} + getNumberOfLines()
+            {abstract} + incrementLines()
+        }
+    }
+  }
+
+
+  namespace fr.cnam.foad.nfa035.badges.core.fileutils {
+    namespace streaming.media {
+        namespace impl {
+          class fr.cnam.foad.nfa035.badges.core.WalletFrame {
+              {static} - LOG : Logger
+              - encodedImageOutput : FileOutputStream
+              - encodedImageReader : BufferedReader
+              - numberOfLines : long
+              + WalletFrame()
+              + getEncodedImageInput()
+              + getEncodedImageOutput()
+              + getEncodedImageReader()
+              + getNumberOfLines()
+              + incrementLines()
+              # setNumberOfLines()
+          }
+        }
+    }
+  }
+
+  fr.cnam.foad.nfa035.badges.core.WalletFrame .up.|> fr.cnam.foad.nfa035.badges.core.WalletFrameMedia
+
+  fr.cnam.foad.nfa035.badges.wallet.dao.impl.json.JSONBadgeWalletDAOImpl .up.> fr.cnam.foad.nfa035.badges.core.fileutils
+
+@enduml
